@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="result-box">
+        <h2>📊 Analysis Result</h2>
+
+        <h1 id="resultText"></h1>
+        <p id="score"></p>
+
+        <button onclick="goHome()">🏠 Home</button>
+    </div>
+
+    <script>
+        const result = localStorage.getItem("result");
+        const score = localStorage.getItem("score");
+
+        const text = document.getElementById("resultText");
+        const scoreText = document.getElementById("score");
+
+        if (result === "fake") {
+            text.innerHTML = "⚠️ FAKE VIDEO";
+            text.style.color = "red";
+        } else {
+            text.innerHTML = "✅ REAL VIDEO";
+            text.style.color = "green";
+        }
+
+        scoreText.innerHTML = "Confidence: " + score + "%";
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+
+</html>

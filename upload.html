@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Upload Video</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📤 Upload Sports Video</h2>
+
+        <input type="file" id="videoUpload" accept="video/*">
+
+        <video id="preview" controls></video>
+
+        <button onclick="analyze()">🔍 Analyze</button>
+    </div>
+
+    <script>
+        function analyze() {
+            const file = document.getElementById("videoUpload").files[0];
+
+            if (!file) {
+                alert("Upload video first!");
+                return;
+            }
+
+            // Save fake data (simulate)
+            localStorage.setItem("result", Math.random() > 0.5 ? "fake" : "real");
+            localStorage.setItem("score", (Math.random() * 100).toFixed(2));
+
+            window.location.href = "result.html";
+        }
+
+        // preview
+        document.getElementById("videoUpload").onchange = function (e) {
+            const url = URL.createObjectURL(e.target.files[0]);
+            document.getElementById("preview").src = url;
+        }
+    </script>
+
+</body>
+
+</html>
